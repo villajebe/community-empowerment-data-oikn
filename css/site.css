@@ -73,3 +73,7 @@ section.on img:hover{transform:scale(1.035)}
 
 .tabs8{gap:4px!important}
 .tabs8 .tab{font-size:19px!important;padding:7px 14px!important;white-space:nowrap}
+
+#cover .lc-yr,#cover .lc-dt{position:absolute;margin:0;font-family:'Poppins','Plus Jakarta Sans',sans-serif;font-weight:300;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
+#cover .lc-yr{left:793px;top:620px;font-size:40px;line-height:54px}
+#cover .lc-dt{right:60px;top:990px;font-size:30px;line-height:40px;font-style:italic}
