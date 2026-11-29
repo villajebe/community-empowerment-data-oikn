@@ -71,11 +71,5 @@ section.on img:hover{transform:scale(1.035)}
 @media (max-height:520px){#ctl{right:10px;bottom:8px;padding:3px 5px}#ctl button{width:28px;height:28px}#ctl svg{width:15px;height:15px}#cnt{font-size:11px;min-width:48px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-.tab{position:relative}
-.tab .sub{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:50;flex-direction:column;min-width:100%;white-space:nowrap}
-.tab:hover .sub,.tab.open .sub{display:flex}
-.tab .sub-i{display:block;background:#FFF9EA;color:#171716;border:1.5px solid #D3CCB0;font-size:22px;font-weight:600;padding:8px 20px;box-shadow:0 8px 20px rgba(0,0,0,.14)}
-.tab .sub-i:first-child{border-radius:16px 16px 0 0}
-.tab .sub-i:last-child{border-radius:0 0 16px 16px;border-top:0}
-.tab .sub-i:hover{background:#DBAF6C;color:#000}
-.tab .sub-i.sub-on{background:#FBF9D5;color:#185088}
+.tabs8{gap:4px!important}
+.tabs8 .tab{font-size:19px!important;padding:7px 14px!important;white-space:nowrap}

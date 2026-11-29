@@ -20,23 +20,15 @@ var tabMap={'Profil':'profil','UMKM':'umkm','Tenaga Kerja':'naker','Prasejahtera
   var k=t.textContent.trim();
   if(tabMap[k]){t.addEventListener('click',function(e){e.stopPropagation();go(ids.indexOf(tabMap[k]))})}
 });
-var subMap={'Prasejahtera':[['Prasejahtera 1','pras2'],['Prasejahtera 2','pras']],'UMKM':[['UMKM 1','umkm'],['UMKM 2','umkm2']],'Tenaga Kerja':[['Ketenagakerjaan 1','naker'],['Ketenagakerjaan 2','naker2']]};
-var touchOnly=matchMedia('(hover:none)').matches;
-function closeSubs(){[].forEach.call(stage.querySelectorAll('.tab.open'),function(x){x.classList.remove('open')})}
-[].forEach.call(stage.querySelectorAll('.tab'),function(t){
-  var k=t.textContent.trim(),m=subMap[k];if(!m)return;
-  var sec=t.closest('section'),cur=sec&&sec.id;
-  var d=document.createElement('span');d.className='sub';
-  m.forEach(function(it){
-    var b=document.createElement('span');b.className='sub-i'+(it[1]===cur?' sub-on':'');b.textContent=it[0];
-    b.addEventListener('click',function(e){e.stopPropagation();closeSubs();go(ids.indexOf(it[1]))});
-    d.appendChild(b);
+var TABS=[['Profil',['profil']],['Prasejahtera 1',['pras2']],['Prasejahtera 2',['pras']],['UMKM 1',['umkm']],['UMKM 2',['umkm2']],['Tenaga Kerja 1',['naker']],['Tenaga Kerja 2',['naker2']],['Dokumentasi',['dok1','dok2','dok3','dok4']]];
+[].forEach.call(stage.querySelectorAll('.tabs'),function(bar){
+  var sec=bar.closest('section'),cur=sec&&sec.id;bar.classList.add('tabs8');bar.innerHTML='';
+  TABS.forEach(function(t){
+    var p=document.createElement('p');p.className='tab'+(t[1].indexOf(cur)>-1?' tab-on':'');p.textContent=t[0];
+    p.addEventListener('click',function(e){e.stopPropagation();go(ids.indexOf(t[1][0]))});
+    bar.appendChild(p);
   });
-  t.appendChild(d);
-  if(touchOnly){t.addEventListener('click',function(e){e.stopImmediatePropagation();var o=t.classList.contains('open');closeSubs();if(!o)t.classList.add('open')},true)}
-  t.addEventListener('mouseleave',function(){t.classList.remove('open')});
 });
-document.addEventListener('click',closeSubs);
 [].forEach.call(stage.querySelectorAll('a'),function(a){a.target='_blank';a.rel='noopener'});
 
 /* ---------- animasi isi slide ---------- */
