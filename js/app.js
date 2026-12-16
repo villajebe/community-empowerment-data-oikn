@@ -4,7 +4,7 @@ var stage=document.getElementById('stage');
 var slides=[].slice.call(stage.querySelectorAll(':scope>section'));
 var ids=slides.map(function(s){return s.id});
 /* ---------- teks sampul (diubah setiap pemutakhiran) ---------- */
-var COVER={awal:2025,akhir:2026,bulan:'November'};
+var COVER={awal:2025,akhir:2026,bulan:'Desember'};
 (function(){var y=document.getElementById('cvYr'),d=document.getElementById('cvDt');
   if(y)y.textContent='Tahun '+COVER.awal+' - '+COVER.akhir;
   if(d)d.textContent=COVER.bulan+' '+COVER.akhir;})();
