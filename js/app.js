@@ -201,7 +201,6 @@ function coverStart(){
     bg.animate([{transform:'scale(1.10)',filter:'blur(18px) brightness(.5)'},{transform:'scale(1.03)',filter:'blur(0) brightness(1)'}],{duration:2200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).onfinish=function(){
       kb=bg.animate([{transform:'scale(1.03) translate(0,0)'},{transform:'scale(1.06) translate(-.5%,-.4%)'}],{duration:22000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'})};
     [].forEach.call(cv.querySelectorAll('.lc-fx>*'),function(el,i){el.animate([{opacity:0},{opacity:1}],{duration:1500,delay:900+i*250,fill:'backwards'})});
-    var h=cv.querySelector('.lc-hint span');h.animate([{opacity:0,transform:'translateY(30px)'},{opacity:.75,transform:'none'}],{duration:900,delay:2600,fill:'backwards'});
   }
   raf=requestAnimationFrame(draw);
 }
