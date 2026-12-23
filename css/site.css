@@ -97,4 +97,7 @@ section.on img:hover{transform:scale(1.035)}
 @keyframes doorShine{0%{left:-45%}40%,100%{left:135%}}
 @keyframes doorArrow{50%{translate:8px 0}}
 @media (prefers-reduced-motion:reduce){#cover.on .lc-door,#cover .lc-door::after,#cover .lc-door span::after{animation:none}}
-
+#cover .lc-door.c{grid-column:1/-1;flex-direction:row;align-items:center;padding:24px 34px;background:#DBAF6C;text-decoration:none}
+#cover .lc-door.c:hover,#cover .lc-door.c:focus-visible{outline-color:#FFF9EA}
+#cover.on .lc-door.c{animation-delay:.9s,2.8s}
+#cover .lc-door.c::after{animation-delay:4s;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent)}

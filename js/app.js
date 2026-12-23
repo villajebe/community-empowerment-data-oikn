@@ -35,7 +35,7 @@ var TABS=[['Cover',['cover']],['Profil',['profil']],['Prasejahtera 1',['pras2']]
   });
 });
 [].forEach.call(stage.querySelectorAll('.lc-door'),function(b){
-  b.addEventListener('click',function(e){e.stopPropagation();var h=b.getAttribute('data-href');if(h)location.href=h;else go(ids.indexOf(b.getAttribute('data-go')))});
+  b.addEventListener('click',function(e){e.stopPropagation();if(b.tagName==='A')return;var h=b.getAttribute('data-href');if(h)location.href=h;else go(ids.indexOf(b.getAttribute('data-go')))});
   b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
 });
 [].forEach.call(stage.querySelectorAll('a'),function(a){a.target='_blank';a.rel='noopener'});
