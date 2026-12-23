@@ -2,7 +2,7 @@
 //   PEMAS_PW=... node tools/data.js init              buat gate-check + data kosong
 //   PEMAS_PW=... node tools/data.js read              tampilkan data
 //   PEMAS_PW=... node tools/data.js write data.json   ganti data (array lengkap)
-// Format entri: {date,name,data:{'SK 6-01':[n],'SK 6-03':[peserta,bekerja,wirausaha],'SP 4':[mikro,kecil,menengah],'SK 7-02':[n],'SK 7-03':[n]}}
+// Format entri: {y:tahun (kosong = 2027),date,name,data:{'SK 6-01':[n],'SK 6-03':[peserta,bekerja,wirausaha],'SP 4':[mikro,kecil,menengah],'SK 7-02':[n],'SK 7-03':[n]}}
 const fs=require('fs'),c=require('crypto'),path=require('path');
 const root=path.join(__dirname,'..'),F=path.join(root,'js/secure-data.js'),SALT='pemas-oikn-monitoring-v1',ITER=600000;
 const [cmd,file]=process.argv.slice(2),pw=(process.env.PEMAS_PW||'').trim().toLowerCase();

@@ -67,6 +67,9 @@ th{font-size:12px;color:var(--muted)}
 .empty{font-size:clamp(16px,1.2vw,19px)}
 .box{padding:26px 30px}.box dt{font-size:15px;margin-top:16px}.box dd{font-size:clamp(18px,1.4vw,22px)}
 table{font-size:clamp(16px,1.2vw,19px)}th{font-size:15px}
+#years{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 4px}
+#years button{font:inherit;font-weight:700;font-size:clamp(17px,1.4vw,22px);padding:12px 28px;border-radius:999px;border:2px solid #fdf8ea;background:rgba(0,0,0,.35);color:#fdf8ea;cursor:pointer}
+#years button[aria-pressed="true"]{background:#dbaf6c;border-color:#dbaf6c;color:#171716}
 </style>
 <script src="js/secure-data.js"></script>
 <script src="js/gate.js"></script>
@@ -75,7 +78,8 @@ table{font-size:clamp(16px,1.2vw,19px)}th{font-size:15px}
 <main>
 <div id="mon">
   <a class="back" href="index.html#cover">&larr; Kembali ke halaman depan</a>
-  <h1>Monitoring Capaian Berdasarkan Renstra 2027</h1>
+  <h1 id="judul">Monitoring Capaian Berdasarkan Renstra 2027</h1>
+  <div id="years" role="group" aria-label="Pilih tahun"><button type="button" data-y="2026">Capaian 2026</button><button type="button" data-y="2027">Capaian 2027</button></div>
   <div id="teams"></div>
   <h2>Semua kegiatan yang sudah direkap</h2>
   <div id="all"></div>
@@ -88,33 +92,35 @@ table{font-size:clamp(16px,1.2vw,19px)}th{font-size:15px}
 <script>
 var TEAMS=[
  {name:'Tim Naker',items:[
-  {code:'SK 6-03',name:'Tenaga kerja terserap',target:58.7,unit:'%',
+  {code:'SK 6-03',name:'Tenaga kerja terserap',target:58.7,target26:58.4,unit:'%',
    formula:'(alumni yang bekerja + alumni yang berwirausaha) / seluruh peserta pelatihan tahun itu x 100%',
    source:'Laporan pelatihan dan data status alumni',need:'Daftar peserta, status bekerja, status usaha sendiri',
    cols:['Peserta','Bekerja','Wirausaha']}]},
  {name:'Tim UMKM',items:[
-  {code:'SK 6-01',name:'UMKM dibina',target:21,unit:'UMKM',
+  {code:'SK 6-01',name:'UMKM dibina',target:21,target26:21,unit:'UMKM',
    formula:'Jumlah partisipasi UMKM di semua kegiatan.',
    source:'Laporan bazar, pembinaan, dan pendampingan',need:'Daftar nama UMKM per kegiatan',cols:['UMKM ikut']},
-  {code:'SK 6-02',name:'Rasio kewirausahaan',target:3.4,unit:'%',fixed:11.76,
+  {code:'SK 6-02',name:'Rasio kewirausahaan',target:3.4,target26:3.3,unit:'%',fixed:11.76,
    formula:'pelaku usaha / penduduk usia 15-64 x 100% = 11.770 / 100.120 = 11,76%',
    source:'Data PPIKN, tetap sampai survei baru',need:'Tidak diisi dari laporan kegiatan'},
-  {code:'SP 4',name:'Proporsi usaha kecil dan menengah',target:2.5,unit:'%',
+  {code:'SP 4',name:'Proporsi usaha kecil dan menengah',target:2.5,target26:2.24,unit:'%',
    formula:'(usaha kecil + menengah) / (usaha mikro + kecil + menengah) x 100%',
    source:'Skala usaha tiap UMKM binaan (omzet atau modal, PP 7/2021)',need:'Skala usaha tiap UMKM',cols:['Mikro','Kecil','Menengah']}]},
  {name:'Tim Prasejahtera',items:[
-  {code:'SK 7-02',name:'Kajian pemberdayaan',target:3,unit:'kajian',
+  {code:'SK 7-02',name:'Kajian pemberdayaan',target:3,target26:3,unit:'kajian',
    formula:'Jumlah dokumen kajian yang selesai',source:'Dokumen kajian',need:'Dokumen final dan nota dinas',cols:['Kajian']},
-  {code:'SK 7-03',name:'Kelompok masyarakat dibina',target:9,unit:'kelompok',
+  {code:'SK 7-03',name:'Kelompok masyarakat dibina',target:9,target26:9,unit:'kelompok',
    formula:'Jumlah partisipasi kelompok. Kelompok yang sama dibina di 2 kegiatan dihitung 2.',
    source:'Laporan kegiatan pembinaan',need:'Nama kelompok, lokasi, jumlah anggota',cols:['Kelompok']},
-  {code:'SP 5',name:'Masyarakat sejahtera',target:10.5,unit:'%',fixed:56.17,
+  {code:'SP 5',name:'Masyarakat sejahtera',target:10.5,target26:10,unit:'%',fixed:56.17,
    formula:'KK desil 5-10 / seluruh KK x 100% = 24.319 / 43.293 = 56,17%',
    source:'Data PPIKN, tetap sampai survei baru',need:'Tidak diisi dari laporan kegiatan'}]}
 ];
 // Kegiatan direkap: {date,name,data:{'KODE':[angka sesuai cols]}}
 var REAL=[]; /* diisi dari js/secure-data.js; ubah lewat tools/data.js */
-var acts=REAL,cur=null;
+var acts=[],cur=null,year=2027;
+try{year=+sessionStorage.getItem('pemasYear')||2027}catch(e){}
+function target(i){return year===2026?i.target26:i.target}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function fmt(n,u){return (Math.round(n*100)/100).toLocaleString('id-ID')+(u==='%'?'%':' '+u)}
 function sum(code,k){return acts.reduce(function(t,a){return t+(a.data[code]?a.data[code][k]:0)},0)}
@@ -127,10 +133,10 @@ function value(i){
   return r.length?sum(i.code,0):0;
 }
 function card(i,clickable){
-  var v=value(i),has=v!==null,pct=has?v/i.target*100:0,done=pct>=100;
+  var v=value(i),has=v!==null,pct=has?v/target(i)*100:0,done=pct>=100;
   var c=el(clickable?'button':'div','card');
   c.appendChild(el('p','lab',i.code));c.appendChild(el('p','name',i.name));
-  var p=el('p','val',has?fmt(v,i.unit):'-');p.appendChild(el('small',null,'dari target '+fmt(i.target,i.unit)));c.appendChild(p);
+  var p=el('p','val',has?fmt(v,i.unit):'-');p.appendChild(el('small',null,'dari target '+fmt(target(i),i.unit)));c.appendChild(p);
   var bar=el('div','bar'),fill=el('i',done?'done':null);fill.style.width=Math.min(pct,100)+'%';bar.appendChild(fill);c.appendChild(bar);
   var f=el('div','foot');
   f.appendChild(el('span',null,i.fixed!=null?'Angka tetap (PPIKN)':rows(i).length+' kegiatan'));
@@ -146,6 +152,9 @@ function table(head,body){
   w.appendChild(t);return w;
 }
 function render(){
+  acts=REAL.filter(function(a){return (a.y||2027)===year});
+  document.getElementById('judul').textContent='Monitoring Capaian Berdasarkan Renstra '+year;
+  [].forEach.call(document.querySelectorAll('#years button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.y===year))});
   var root=document.getElementById('teams');root.textContent='';
   var all=[];
   TEAMS.forEach(function(t){
@@ -153,7 +162,7 @@ function render(){
     var g=el('div','grid');t.items.forEach(function(i){g.appendChild(card(i,true));all.push(i)});root.appendChild(g);
   });
   var box=document.getElementById('all');box.textContent='';
-  if(!acts.length)box.appendChild(el('p','empty','Belum ada. Daftar ini terisi setelah laporan 2027 direkap.'));
+  if(!acts.length)box.appendChild(el('p','empty','Belum ada. Daftar ini terisi setelah laporan '+year+' direkap.'));
   else box.appendChild(table(['Tanggal','Kegiatan','Menambah indikator'],acts.map(function(a){return [a.date,a.name,Object.keys(a.data).join(', ')]})));
   if(cur){
     var d=document.getElementById('detail');d.textContent='';
@@ -164,6 +173,7 @@ function render(){
     d.appendChild(el('h2',null,'Kegiatan yang membentuk angka ini'));
     var r=rows(cur);
     if(cur.fixed!=null)d.appendChild(el('p','empty','Angka indikator ini tidak berasal dari kegiatan. Nilainya berubah saat ada survei baru.'));
+    else if(!r.length&&year===2026&&cur.code==='SP 4')d.appendChild(el('p','empty','Belum dihitung: skala usaha (mikro, kecil, menengah) tiap UMKM 2026 belum tercatat.'));
     else if(!r.length)d.appendChild(el('p','empty','Belum ada kegiatan yang direkap untuk indikator ini.'));
     else{
       var body=r.map(function(a){return [a.date,a.name].concat(a.data[cur.code])});
@@ -173,6 +183,7 @@ function render(){
   }
 }
 function show(v){['mon','det'].forEach(function(id){document.getElementById(id).hidden=id!==v});render();scrollTo(0,0)}
+[].forEach.call(document.querySelectorAll('#years button'),function(b){b.onclick=function(){year=+b.dataset.y;try{sessionStorage.setItem('pemasYear',year)}catch(e){};render()}});
 document.getElementById('toMonBack').onclick=function(){cur=null;show('mon')};
 render();
 window.pemasData.then(function(d){REAL.push.apply(REAL,d);render()});
