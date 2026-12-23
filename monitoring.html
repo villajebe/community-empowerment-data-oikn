@@ -68,6 +68,8 @@ th{font-size:12px;color:var(--muted)}
 .box{padding:26px 30px}.box dt{font-size:15px;margin-top:16px}.box dd{font-size:clamp(18px,1.4vw,22px)}
 table{font-size:clamp(16px,1.2vw,19px)}th{font-size:15px}
 </style>
+<script src="js/secure-data.js"></script>
+<script src="js/gate.js"></script>
 </head>
 <body>
 <main>
@@ -111,7 +113,7 @@ var TEAMS=[
    source:'Data PPIKN, tetap sampai survei baru',need:'Tidak diisi dari laporan kegiatan'}]}
 ];
 // Kegiatan direkap: {date,name,data:{'KODE':[angka sesuai cols]}}
-var REAL=[];
+var REAL=[]; /* diisi dari js/secure-data.js; ubah lewat tools/data.js */
 var acts=REAL,cur=null;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function fmt(n,u){return (Math.round(n*100)/100).toLocaleString('id-ID')+(u==='%'?'%':' '+u)}
@@ -173,6 +175,7 @@ function render(){
 function show(v){['mon','det'].forEach(function(id){document.getElementById(id).hidden=id!==v});render();scrollTo(0,0)}
 document.getElementById('toMonBack').onclick=function(){cur=null;show('mon')};
 render();
+window.pemasData.then(function(d){REAL.push.apply(REAL,d);render()});
 </script>
 </body>
 </html>
