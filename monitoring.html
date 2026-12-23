@@ -81,8 +81,6 @@ table{font-size:clamp(16px,1.2vw,19px)}th{font-size:15px}
   <h1 id="judul">Monitoring Capaian Berdasarkan Renstra 2027</h1>
   <div id="years" role="group" aria-label="Pilih tahun"><button type="button" data-y="2026">Capaian 2026</button><button type="button" data-y="2027">Capaian 2027</button></div>
   <div id="teams"></div>
-  <h2>Semua kegiatan yang sudah direkap</h2>
-  <div id="all"></div>
 </div>
 <div id="det" hidden>
   <button class="back" id="toMonBack">&larr; Kembali ke semua indikator</button>
@@ -163,9 +161,6 @@ function render(){
     root.appendChild(el('h2',null,t.name));
     var g=el('div','grid');t.items.forEach(function(i){g.appendChild(card(i,true));all.push(i)});root.appendChild(g);
   });
-  var box=document.getElementById('all');box.textContent='';
-  if(!acts.length)box.appendChild(el('p','empty','Belum ada. Daftar ini terisi setelah laporan '+year+' direkap.'));
-  else box.appendChild(table(['Tanggal','Kegiatan','Menambah indikator'],acts.map(function(a){return [a.date,a.name,Object.keys(a.data).join(', ')]})));
   if(cur){
     var d=document.getElementById('detail');d.textContent='';
     d.appendChild(card(cur,false));
